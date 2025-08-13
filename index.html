@@ -1,0 +1,72 @@
+<path d="M16 18H20V20H16V18Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>QRIS</h3>
+      </div>
+      <span class="hint">Scan untuk bayar</span>
+    </div>
+    <div class="qr">
+      <img src="https://ik.imagekit.io/0wwtcmjp9/QRIS.png?updatedAt=1754993494680" alt="QRIS" loading="lazy" />
+    </div>
+    <div class="number-wrap">
+      <a class="btn" href="https://ik.imagekit.io/0wwtcmjp9/QRIS.png?updatedAt=1754993494680" download>Unduh QR</a>
+      <a class="btn" href="https://ik.imagekit.io/0wwtcmjp9/QRIS.png?updatedAt=1754993494680" target="_blank" rel="noopener">Buka di Tab</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid" style="margin-top:22px;">
+  <div class="card col-8 steps">
+    <h3 style="margin:0 0 6px">Cara Pembayaran</h3>
+    <ol>
+      <li>Pilih metode (DANA / GoPay / QRIS).</li>
+      <li>Transfer sesuai nominal pesanan Anda.</li>
+      <li>Jika via DANA/GoPay, pastikan nomor tujuan <strong>tepat</strong>.</li>
+      <li>Screenshot/unduh bukti pembayaran.</li>
+      <li>Kirim bukti ke admin untuk verifikasi.</li>
+    </ol>
+    <p class="muted">Tip: gunakan tombol <em>Salin</em> agar nomor tidak salah.</p>
+  </div>
+  <div class="card col-4">
+    <h3 style="margin:0 0 10px">Catatan</h3>
+    <ul style="margin:0 0 6px 18px">
+      <li>Tidak menerima <em>cashback</em> pihak ketiga.</li>
+      <li>Konfirmasi lebih cepat, proses lebih cepat.</li>
+      <li>Mohon simpan struk sampai pesanan selesai.</li>
+    </ul>
+  </div>
+</section>
+
+<p class="footer">© <span id="year"></span> Pembayaran • Dibuat ringkas, aman, dan responsif.</p>
+
+  </div>  <div class="toast" id="toast">Nomor tersalin</div>  <script>
+    // Tahun dinamis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copy to clipboard logic
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg || 'Tersalin';
+      t.classList.add('show');
+      setTimeout(()=> t.classList.remove('show'), 1800);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = document.querySelector(btn.getAttribute('data-copy'));
+        const text = target?.textContent?.trim();
+        try{
+          await navigator.clipboard.writeText(text);
+          showToast('Nomor tersalin');
+        }catch(e){
+          // fallback: select text for manual copy
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const sel = window.getSelection();
+          sel.removeAllRanges(); sel.addRange(range);
+          showToast('Silakan tekan Ctrl/Cmd + C');
+        }
+      })
+    })
+  </script></body>
+</html>
